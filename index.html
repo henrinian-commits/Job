@@ -1,4 +1,276 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Radar</title><style>
-:root{--b:#f6f8fb;--c:#fff;--i:#171a20;--m:#6f7682;--l:#e4e8ef;--a:#3157ff;--g:#16845b;--y:#a86506;--r:#b34747}*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--i);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:38px 20px 70px}header{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:24px}.eye{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--a)}h1{font-size:38px;letter-spacing:-.04em;margin:9px 0}.sub{color:var(--m);max-width:700px;line-height:1.6;font-size:14px}.status{display:flex;gap:10px}.box,.card,.sum,.controls{background:var(--c);border:1px solid var(--l);border-radius:18px}.box{padding:13px 15px;min-width:120px}.box span,.sum span,.sum small{display:block;color:var(--m);font-size:11px}.box strong{display:block;font-size:17px;margin-top:6px}.controls{padding:14px;display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:center}input,select{border:1px solid var(--l);background:#fafbfc;border-radius:11px;padding:10px 12px;font:inherit;width:100%}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--l);background:white;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer}.chip.on{background:var(--i);color:white}.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.sum{padding:15px}.sum strong{display:block;font-size:27px;margin:5px 0}.list{display:grid;gap:10px}.card{padding:18px;display:grid;grid-template-columns:72px 1fr auto;gap:16px}.score{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:#f2f4f7;border:1px solid var(--l);text-align:center}.score b{font-size:23px;display:block}.score small{font-size:9px;color:var(--m)}.score.h{background:#edf9f4;color:var(--g)}.score.m{background:#fff7e8;color:var(--y)}.score.l{background:#fff0f0;color:var(--r)}.company{font-size:13px;font-weight:800}.title{font-size:18px;font-weight:800;margin:4px 0 9px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.tag{background:#f2f4f7;border-radius:7px;padding:4px 7px;font-size:11px;color:#5c6470}.reason{font-size:13px;color:#505865;line-height:1.55}.foot{font-size:11px;color:var(--m);margin-top:8px}.actions{display:flex;gap:7px}.btn{border:1px solid var(--l);background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800;text-decoration:none;color:var(--i);height:max-content;cursor:pointer}.btn.go{background:var(--a);color:#fff;border-color:var(--a)}.btn.saved{background:#eef8f3;color:var(--g)}.empty{text-align:center;padding:60px;color:var(--m)}@media(max-width:820px){header{align-items:start;flex-direction:column}.status{width:100%}.box{flex:1}.controls{grid-template-columns:1fr}.sums{grid-template-columns:1fr 1fr}.card{grid-template-columns:64px 1fr}.actions{grid-column:2}}@media(max-width:540px){.wrap{padding:25px 13px 50px}h1{font-size:30px}.card{padding:15px;gap:11px}.title{font-size:16px}}</style></head><body><main class="wrap"><header><div><div class="eye">PERSONAL JOB RADAR</div><h1>지금 볼 만한 공고만 모아보기</h1><div class="sub">기업 IP · 특허전략 · 반도체 FAE · FPGA/RTL · AI Evaluator 중심. 실제로 옮길 가치가 있는 공고를 우선 표시합니다.</div></div><div class="status"><div class="box"><span>마지막 수집</span><strong id="updated">-</strong></div><div class="box"><span>활성 공고</span><strong id="active">0</strong></div></div></header><section class="controls"><input id="q" placeholder="회사, 직무, 키워드 검색"><div class="chips" id="chips"></div><select id="sort"><option value="score">적합도 높은 순</option><option value="deadline">마감 임박 순</option><option value="newest">최근 수집 순</option></select></section><section class="sums"><div class="sum"><span>우선 검토</span><strong id="top">0</strong><small>80점 이상</small></div><div class="sum"><span>수도권</span><strong id="metro">0</strong><small>서울·경기·인천</small></div><div class="sum"><span>원격/부업</span><strong id="remote">0</strong><small>AI 평가 포함</small></div><div class="sum"><span>내 저장</span><strong id="saved">0</strong><small>브라우저에 저장</small></div></section><section id="list" class="list"></section><div id="empty" class="empty" hidden>조건에 맞는 공고가 없습니다.</div></main><script>
-var S={jobs:[],cat:'전체',q:'',sort:'score',saved:new Set(JSON.parse(localStorage.getItem('jrSaved')||'[]'))};function e(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function d(x){return Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000)}function draw(){var rows=S.jobs.filter(function(j){var h=(j.company+' '+j.title+' '+j.category+' '+j.location+' '+j.reason).toLowerCase();return(S.cat==='전체'||j.category===S.cat)&&(!S.q||h.indexOf(S.q)>-1)});rows.sort(function(a,b){return S.sort==='deadline'?d(a.deadline)-d(b.deadline):S.sort==='newest'?b.collectedAt.localeCompare(a.collectedAt):b.score-a.score});var live=S.jobs.filter(function(j){return d(j.deadline)>=0});active.textContent=live.length;top.textContent=live.filter(j=>j.score>=80).length;metro.textContent=live.filter(j=>/서울|경기|인천/.test(j.location)).length;remote.textContent=live.filter(j=>j.remote).length;saved.textContent=S.saved.size;empty.hidden=rows.length>0;list.innerHTML=rows.map(function(j){var dd=d(j.deadline),cl=j.score>=85?'h':j.score>=70?'m':'l',sv=S.saved.has(j.id),dead=dd<0?'마감':dd===0?'오늘 마감':'D-'+dd;return '<article class="card"><div class="score '+cl+'"><div><b>'+j.score+'</b><small>적합도</small></div></div><div><div class="company">'+e(j.company)+'</div><div class="title">'+e(j.title)+'</div><div class="tags"><span class="tag">'+e(j.category)+'</span><span class="tag">'+e(j.location)+'</span><span class="tag">'+e(j.experience)+'</span><span class="tag">'+e(j.salary)+'</span></div><div class="reason">'+e(j.reason)+'</div><div class="foot">'+e(j.source)+' · '+dead+' · '+e(j.deadline)+'</div></div><div class="actions"><button class="btn '+(sv?'saved':'')+'" data-save="'+e(j.id)+'">'+(sv?'저장됨':'저장')+'</button><a class="btn go" target="_blank" rel="noopener" href="'+e(j.url)+'">원문 보기</a></div></article>'}).join('')}fetch('./jobs.json',{cache:'no-store'}).then(r=>r.json()).then(function(x){S.jobs=x.jobs||[];updated.textContent=new Date(x.updatedAt).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});var cats=['전체'].concat(Array.from(new Set(S.jobs.map(j=>j.category))));chips.innerHTML=cats.map((c,i)=>'<button class="chip '+(i===0?'on':'')+'" data-cat="'+e(c)+'">'+e(c)+'</button>').join('');draw()});q.oninput=x=>{S.q=x.target.value.trim().toLowerCase();draw()};sort.onchange=x=>{S.sort=x.target.value;draw()};chips.onclick=x=>{var b=x.target.closest('[data-cat]');if(!b)return;S.cat=b.dataset.cat;document.querySelectorAll('.chip').forEach(z=>z.classList.toggle('on',z===b));draw()};list.onclick=x=>{var b=x.target.closest('[data-save]');if(!b)return;var id=b.dataset.save;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);localStorage.setItem('jrSaved',JSON.stringify(Array.from(S.saved)));draw()};
-</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Radar</title>
+<style>
+:root{
+  --bg:#ffffff;
+  --panel:#f7f7f8;
+  --panel-2:#f2f3f5;
+  --text:#17181a;
+  --muted:#777b84;
+  --line:#e7e8eb;
+  --line-dark:#d8dade;
+  --accent:#111827;
+  --good:#13795b;
+  --warn:#9a6700;
+  --bad:#b42318;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  font-family:Inter,Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{color:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{
+  position:sticky;top:0;height:100vh;
+  border-right:1px solid var(--line);
+  padding:28px 22px;
+  display:flex;flex-direction:column;
+  background:#fbfbfc;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.02em;font-size:15px}
+.mark{width:20px;height:20px;border:1.5px solid #111;border-radius:50%;position:relative}
+.mark:after{content:"";position:absolute;inset:5px;border:1.5px solid #111;border-radius:50%}
+.nav-label{font-size:11px;color:#9a9da4;text-transform:uppercase;letter-spacing:.1em;margin:34px 8px 10px}
+.nav{display:grid;gap:3px}
+.nav button{
+  border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;
+  font-size:13px;color:#5f636b;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+}
+.nav button:hover{background:#f0f1f3;color:#202124}
+.nav button.on{background:#eceef1;color:#17181a;font-weight:700}
+.nav .count{font-size:11px;color:#9b9ea5;font-variant-numeric:tabular-nums}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;color:#92959c;font-size:11px;line-height:1.65}
+.main{min-width:0}
+.topbar{
+  height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;
+  padding:0 34px;position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);z-index:5;
+}
+.search{
+  flex:1;max-width:520px;position:relative;
+}
+.search input{
+  width:100%;height:36px;border:1px solid var(--line-dark);border-radius:9px;background:#fafafa;
+  padding:0 12px 0 34px;outline:none;color:#202124;font-size:13px;
+}
+.search input:focus{background:white;border-color:#b7bac1;box-shadow:0 0 0 3px rgba(0,0,0,.035)}
+.search svg{position:absolute;left:11px;top:10px;width:15px;height:15px;color:#8a8d93}
+.top-meta{margin-left:auto;display:flex;align-items:center;gap:14px;color:#858991;font-size:12px}
+.dot{width:6px;height:6px;background:#1f9d68;border-radius:50%;box-shadow:0 0 0 3px rgba(31,157,104,.10)}
+.content{max-width:1120px;margin:0 auto;padding:44px 38px 80px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}
+.hero h1{font-size:34px;line-height:1.15;margin:0 0 9px;letter-spacing:-.045em;font-weight:790}
+.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.hero-stat{display:flex;gap:22px;flex-shrink:0}
+.stat{text-align:right}
+.stat b{display:block;font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:#96999f}
+.toolbar{
+  height:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;margin-bottom:0;
+}
+.result-count{font-size:12px;color:#8c9097}
+.sort{margin-left:auto}
+.sort select{
+  border:0;background:transparent;color:#656971;font-size:12px;outline:none;padding:6px 0 6px 10px;cursor:pointer
+}
+.jobs{display:block}
+.job{
+  display:grid;grid-template-columns:58px minmax(0,1fr) 126px 92px;
+  column-gap:18px;align-items:center;
+  min-height:132px;padding:22px 2px;border-bottom:1px solid var(--line);
+  transition:background .15s ease;
+}
+.job:hover{background:#fafafa}
+.score{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:760;font-variant-numeric:tabular-nums;
+  background:white;
+}
+.score.h{border-color:#bcdccf;color:var(--good);background:#f8fcfa}
+.score.m{border-color:#e2d4a8;color:var(--warn);background:#fffdf7}
+.score.l{border-color:#e3c6c1;color:var(--bad);background:#fffafa}
+.company{font-size:12px;color:#72767e;margin-bottom:5px;font-weight:650}
+.title{font-size:16px;line-height:1.35;font-weight:720;letter-spacing:-.018em;margin-bottom:8px}
+.meta{font-size:11px;color:#969aa1;white-space:normal;line-height:1.5}
+.reason{font-size:12px;color:#60646c;line-height:1.55;margin-top:8px;max-width:720px}
+.deadline{text-align:right}
+.deadline b{display:block;font-size:13px;font-weight:700}
+.deadline span{font-size:11px;color:#999ca2;margin-top:4px;display:block}
+.actions{display:flex;justify-content:flex-end;gap:6px}
+.icon-btn{
+  width:36px;height:34px;border:1px solid var(--line-dark);background:white;border-radius:8px;
+  display:grid;place-items:center;cursor:pointer;text-decoration:none;
+}
+.icon-btn:hover{background:#f5f5f6}
+.icon-btn.saved{background:#f2f7f5;border-color:#c8ded5;color:var(--good)}
+.icon-btn svg{width:15px;height:15px}
+.empty{padding:72px 0;text-align:center;color:#8c9097;font-size:13px}
+.mobile-nav{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}.sidebar{display:none}
+  .mobile-nav{display:flex;border-bottom:1px solid var(--line);overflow:auto;padding:0 16px;background:#fff}
+  .mobile-nav button{white-space:nowrap;border:0;background:none;padding:13px 12px 11px;font-size:12px;color:#7c8088;border-bottom:2px solid transparent}
+  .mobile-nav button.on{color:#17181a;border-color:#17181a;font-weight:700}
+  .topbar{top:0;padding:0 18px}.top-meta{display:none}
+  .content{padding:32px 20px 60px}.hero{align-items:flex-start;flex-direction:column}.hero-stat{width:100%;justify-content:flex-start}.stat{text-align:left}
+}
+@media(max-width:680px){
+  .content{padding:26px 16px 50px}.hero h1{font-size:29px}
+  .job{grid-template-columns:46px minmax(0,1fr) 74px;column-gap:10px;padding:18px 0;min-height:0}
+  .deadline{grid-column:3;grid-row:1;text-align:right;align-self:start;padding-top:3px}
+  .actions{grid-column:2/4;justify-content:flex-start;margin-top:12px}
+  .reason{font-size:12px}.meta{font-size:10.5px}.title{font-size:15px}
+  .score{width:38px;height:38px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark"></span><span>Job Radar</span></div>
+    <div class="nav-label">Views</div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="sidebar-foot">
+      GPT가 매일 새 공고를 확인합니다.<br>
+      80점 이상 신규 공고만 알림.
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="topbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="q" placeholder="회사, 직무, 키워드 검색">
+      </div>
+      <div class="top-meta"><span class="dot"></span><span id="updatedTop">마지막 수집 -</span></div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav"></nav>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <h1>지금 지원할 만한 공고</h1>
+          <p>기업 IP · 반도체 FAE · FPGA/RTL · AI Evaluator 중심으로<br>실제 이직 가치와 지원 가능성을 기준으로 정렬합니다.</p>
+        </div>
+        <div class="hero-stat">
+          <div class="stat"><b id="active">0</b><span>활성 공고</span></div>
+          <div class="stat"><b id="top">0</b><span>우선 검토</span></div>
+          <div class="stat"><b id="saved">0</b><span>저장됨</span></div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="result-count" id="resultCount">0개의 공고</div>
+        <div class="sort">
+          <select id="sort">
+            <option value="score">적합도 높은 순</option>
+            <option value="deadline">마감 임박 순</option>
+            <option value="newest">최근 수집 순</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="jobs" id="list"></section>
+      <div id="empty" class="empty" hidden>조건에 맞는 공고가 없습니다.</div>
+    </main>
+  </section>
+</div>
+
+<script>
+const S={jobs:[],cat:'전체',q:'',sort:'score',saved:new Set(JSON.parse(localStorage.getItem('jrSaved')||'[]'))};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=x=>Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000);
+const cats=()=>['전체',...Array.from(new Set(S.jobs.map(j=>j.category)))];
+
+function navMarkup(){
+  return cats().map(c=>{
+    const n=c==='전체'?S.jobs.length:S.jobs.filter(j=>j.category===c).length;
+    return '<button class="'+(S.cat===c?'on':'')+'" data-cat="'+esc(c)+'"><span>'+esc(c)+'</span><span class="count">'+n+'</span></button>';
+  }).join('');
+}
+function mobileMarkup(){
+  return cats().map(c=>'<button class="'+(S.cat===c?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');
+}
+function deadlineText(j){
+  const dd=days(j.deadline);
+  if(dd<0)return ['마감','종료'];
+  if(dd===0)return ['오늘 마감',j.deadline];
+  return ['D-'+dd,j.deadline];
+}
+function render(){
+  const filtered=S.jobs.filter(j=>{
+    const hay=(j.company+' '+j.title+' '+j.category+' '+j.location+' '+j.reason).toLowerCase();
+    return (S.cat==='전체'||j.category===S.cat)&&(!S.q||hay.includes(S.q));
+  });
+  filtered.sort((a,b)=>S.sort==='deadline'?days(a.deadline)-days(b.deadline):S.sort==='newest'?b.collectedAt.localeCompare(a.collectedAt):b.score-a.score);
+
+  const live=S.jobs.filter(j=>days(j.deadline)>=0);
+  $('active').textContent=live.length;
+  $('top').textContent=live.filter(j=>j.score>=80).length;
+  $('saved').textContent=S.saved.size;
+  $('resultCount').textContent=filtered.length+'개의 공고';
+  $('sideNav').innerHTML=navMarkup();
+  $('mobileNav').innerHTML=mobileMarkup();
+  $('empty').hidden=filtered.length>0;
+
+  $('list').innerHTML=filtered.map(j=>{
+    const cls=j.score>=85?'h':j.score>=70?'m':'l';
+    const sv=S.saved.has(j.id);
+    const [d1,d2]=deadlineText(j);
+    return '<article class="job">'+
+      '<div class="score '+cls+'" title="적합도">'+j.score+'</div>'+
+      '<div class="job-main">'+
+        '<div class="company">'+esc(j.company)+'</div>'+
+        '<div class="title">'+esc(j.title)+'</div>'+
+        '<div class="meta">'+[j.category,j.location,j.experience,j.salary].map(esc).join(' · ')+'</div>'+
+        '<div class="reason">'+esc(j.reason)+'</div>'+
+      '</div>'+
+      '<div class="deadline"><b>'+esc(d1)+'</b><span>'+esc(d2)+'</span></div>'+
+      '<div class="actions">'+
+        '<button class="icon-btn '+(sv?'saved':'')+'" data-save="'+esc(j.id)+'" aria-label="저장" title="'+(sv?'저장됨':'저장')+'">'+
+          '<svg viewBox="0 0 24 24" fill="'+(sv?'currentColor':'none')+'"><path d="M6.5 4.5h11v15l-5.5-3.2-5.5 3.2v-15Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'+
+        '</button>'+
+        '<a class="icon-btn" href="'+esc(j.url)+'" target="_blank" rel="noopener" aria-label="원문 보기" title="원문 보기">'+
+          '<svg viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9m-4 0h4v4M8 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+        '</a>'+
+      '</div>'+
+    '</article>';
+  }).join('');
+}
+function setCategory(cat){S.cat=cat;render()}
+fetch('./jobs.json',{cache:'no-store'})
+  .then(r=>r.json())
+  .then(x=>{
+    S.jobs=x.jobs||[];
+    const t=new Date(x.updatedAt).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    $('updatedTop').textContent='마지막 수집 '+t;
+    render();
+  });
+$('q').oninput=e=>{S.q=e.target.value.trim().toLowerCase();render()};
+$('sort').onchange=e=>{S.sort=e.target.value;render()};
+$('sideNav').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)setCategory(b.dataset.cat)};
+$('mobileNav').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)setCategory(b.dataset.cat)};
+$('list').onclick=e=>{
+  const b=e.target.closest('[data-save]');
+  if(!b)return;
+  const id=b.dataset.save;
+  S.saved.has(id)?S.saved.delete(id):S.saved.add(id);
+  localStorage.setItem('jrSaved',JSON.stringify([...S.saved]));
+  render();
+};
+</script>
+</body>
+</html>
