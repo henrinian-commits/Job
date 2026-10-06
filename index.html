@@ -103,6 +103,15 @@ button{color:inherit}
 .company{font-size:12px;color:#72767e;margin-bottom:5px;font-weight:650}
 .title{font-size:16px;line-height:1.35;font-weight:720;letter-spacing:-.018em;margin-bottom:8px}
 .meta{font-size:11px;color:#969aa1;white-space:normal;line-height:1.5}
+.salary-row{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;line-height:1.45}
+.salary-row strong{font-size:12px;font-weight:720;color:#34373d}
+.salary-badge{font-size:10px;padding:2px 5px;border:1px solid var(--line-dark);border-radius:5px;color:#7e8289;background:#fafafa}
+.salary-badge.listed{color:var(--good);border-color:#c8ded5;background:#f7fbf9}
+.salary-badge.estimated{color:var(--warn);border-color:#e2d4a8;background:#fffdf7}
+.salary-basis{font-size:10.5px;color:#999ca2;line-height:1.5;margin-top:4px;max-width:760px}
+.salary-sources{font-size:10.5px;color:#a0a3a9;margin-top:3px}
+.salary-sources a{color:#777b84;text-decoration:none;border-bottom:1px solid #d9dadd}
+.salary-sources a:hover{color:#202124;border-color:#9da0a6}
 .reason{font-size:12px;color:#60646c;line-height:1.55;margin-top:8px;max-width:720px}
 .deadline{text-align:right}
 .deadline b{display:block;font-size:13px;font-weight:700}
@@ -130,7 +139,7 @@ button{color:inherit}
   .job{grid-template-columns:46px minmax(0,1fr) 74px;column-gap:10px;padding:18px 0;min-height:0}
   .deadline{grid-column:3;grid-row:1;text-align:right;align-self:start;padding-top:3px}
   .actions{grid-column:2/4;justify-content:flex-start;margin-top:12px}
-  .reason{font-size:12px}.meta{font-size:10.5px}.title{font-size:15px}
+  .reason{font-size:12px}.meta{font-size:10.5px}.title{font-size:15px}.salary-basis,.salary-sources{font-size:10px}
   .score{width:38px;height:38px;font-size:13px}
 }
 </style>
@@ -210,9 +219,22 @@ function deadlineText(j){
   if(dd===0)return ['오늘 마감',j.deadline];
   return ['D-'+dd,j.deadline];
 }
+function salaryTypeLabel(j){
+  if(j.salaryType==='listed')return ['공고 명시','listed'];
+  if(j.salaryType==='estimated')return ['추정','estimated'];
+  return ['정보 부족','unknown'];
+}
+function salarySourcesMarkup(j){
+  if(!Array.isArray(j.salarySources)||!j.salarySources.length)return '';
+  const links=j.salarySources.slice(0,3).map(s=>{
+    const name=esc(s.name||'출처');
+    return s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+name+'</a>':name;
+  });
+  return '<div class="salary-sources">근거 '+links.join(' · ')+'</div>';
+}
 function render(){
   const filtered=S.jobs.filter(j=>{
-    const hay=(j.company+' '+j.title+' '+j.category+' '+j.location+' '+j.reason).toLowerCase();
+    const hay=(j.company+' '+j.title+' '+j.category+' '+j.location+' '+j.reason+' '+(j.salary||'')+' '+(j.salaryBasis||'')).toLowerCase();
     return (S.cat==='전체'||j.category===S.cat)&&(!S.q||hay.includes(S.q));
   });
   filtered.sort((a,b)=>S.sort==='deadline'?days(a.deadline)-days(b.deadline):S.sort==='newest'?b.collectedAt.localeCompare(a.collectedAt):b.score-a.score);
@@ -230,12 +252,17 @@ function render(){
     const cls=j.score>=85?'h':j.score>=70?'m':'l';
     const sv=S.saved.has(j.id);
     const [d1,d2]=deadlineText(j);
+    const [salaryLabel,salaryClass]=salaryTypeLabel(j);
+    const confidence=j.salaryType==='estimated'&&j.salaryConfidence?' · 신뢰도 '+({'high':'높음','medium':'보통','low':'낮음'}[j.salaryConfidence]||j.salaryConfidence):'';
     return '<article class="job">'+
       '<div class="score '+cls+'" title="적합도">'+j.score+'</div>'+
       '<div class="job-main">'+
         '<div class="company">'+esc(j.company)+'</div>'+
         '<div class="title">'+esc(j.title)+'</div>'+
-        '<div class="meta">'+[j.category,j.location,j.experience,j.salary].map(esc).join(' · ')+'</div>'+
+        '<div class="meta">'+[j.category,j.location,j.experience].map(esc).join(' · ')+'</div>'+
+        '<div class="salary-row"><strong>'+esc(j.salary||'정보 부족')+'</strong><span class="salary-badge '+salaryClass+'">'+esc(salaryLabel+confidence)+'</span></div>'+
+        (j.salaryBasis?'<div class="salary-basis">'+esc(j.salaryBasis)+'</div>':'')+
+        salarySourcesMarkup(j)+
         '<div class="reason">'+esc(j.reason)+'</div>'+
       '</div>'+
       '<div class="deadline"><b>'+esc(d1)+'</b><span>'+esc(d2)+'</span></div>'+
