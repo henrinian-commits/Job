@@ -183,7 +183,8 @@ function rowHTML(j){
       '<div class="sensitive"><div class="company">'+esc(j.company)+'</div><div class="role">'+esc(j.title)+'</div></div>'+
       '<div class="secondary category">'+esc(shortCat(j.category))+'</div>'+
       '<div class="secondary location">'+esc(j.location)+'</div>'+
-      '<div class="deadline">'+esc(due(j))+'</div>'+\n      '<div class="added">'+(fresh?'<span class="fresh-dot"></span>':'')+esc(addedLabel(j.collectedAt))+'</div>'+
+      '<div class="deadline">'+esc(due(j))+'</div>'+
+      '<div class="added">'+(fresh?'<span class="fresh-dot"></span>':'')+esc(addedLabel(j.collectedAt))+'</div>'+
       '<div class="actions">'+
         '<button class="more" data-more="'+esc(j.id)+'">detail</button>'+
         '<button class="icon '+(saved?'saved':'')+'" data-save="'+esc(j.id)+'" title="저장"><svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'"><path d="M6.5 4.5h11v15l-5.5-3.2-5.5 3.2v-15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>'+
@@ -194,7 +195,8 @@ function rowHTML(j){
       '<div class="info">'+
         '<div class="info-line"><span>경력</span><strong>'+esc(j.experience)+'</strong></div>'+
         '<div class="info-line"><span>보상</span><strong class="salary-text">'+esc(j.salary||'정보 부족')+'</strong></div>'+
-        '<div class="info-line"><span>마감</span><strong>'+esc(j.deadline||'미공개')+'</strong></div>'+\n        '<div class="info-line"><span>등록</span><strong>'+esc(j.collectedAt||'미공개')+'</strong></div>'+
+        '<div class="info-line"><span>마감</span><strong>'+esc(j.deadline||'미공개')+'</strong></div>'+
+        '<div class="info-line"><span>등록</span><strong>'+esc(j.collectedAt||'미공개')+'</strong></div>'+
         '<div class="info-line"><span>출처</span><strong>'+esc(j.source||'')+'</strong></div>'+
         '<div class="info-line"><span></span><strong><a href="'+esc(j.url)+'" target="_blank" rel="noopener">open ↗</a></strong></div>'+
       '</div>'+
