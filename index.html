@@ -221,7 +221,7 @@ h1{
 const S={jobs:[],cat:'전체',q:'',sort:'score',saved:new Set(JSON.parse(localStorage.getItem('jrSaved')||'[]'))};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const days=x=>x?Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000):9999;
+const dated=x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x||''));\nconst days=x=>dated(x)?Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000):9999;
 const salaryType=j=>j.salaryType||((j.salary&&j.salary!=='회사내규'&&j.salary!=='미공개')?'listed':'unknown');
 const salaryLabel=j=>{
   const t=salaryType(j);
