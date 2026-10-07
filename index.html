@@ -221,7 +221,8 @@ h1{
 const S={jobs:[],cat:'전체',q:'',sort:'score',saved:new Set(JSON.parse(localStorage.getItem('jrSaved')||'[]'))};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dated=x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x||''));\nconst days=x=>dated(x)?Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000):9999;
+const dated=x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x||''));
+const days=x=>dated(x)?Math.ceil((new Date(x+'T23:59:59+09:00')-new Date())/86400000):9999;
 const salaryType=j=>j.salaryType||((j.salary&&j.salary!=='회사내규'&&j.salary!=='미공개')?'listed':'unknown');
 const salaryLabel=j=>{
   const t=salaryType(j);
@@ -232,10 +233,15 @@ const salaryLabel=j=>{
 const scoreClass=s=>s>=85?'':s>=70?'mid':'low';
 
 function deadline(j){
-  const d=days(j.deadline);
+  const raw=String(j.deadline||'미공개');
+  if(!dated(raw)){
+    if(raw==='상시')return ['상시 채용','지원 가능'];
+    return ['마감일 미정','공식 공고 확인'];
+  }
+  const d=days(raw);
   if(d<0)return ['마감','종료'];
-  if(d===0)return ['오늘 마감',j.deadline||''];
-  return ['D-'+d,j.deadline||''];
+  if(d===0)return ['오늘 마감',raw];
+  return ['D-'+d,raw];
 }
 function categories(){
   return ['전체',...Array.from(new Set(S.jobs.map(j=>j.category).filter(Boolean)))];
