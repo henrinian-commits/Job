@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-07T09:00:00+09:00",
+  "updatedAt": "2026-10-07T11:13:00+09:00",
   "jobs": [
     {
       "id": "lamresearch-fse-20261007",
@@ -66,60 +66,6 @@
       ]
     },
     {
-      "id": "teradyne-fae-soc-50103263",
-      "company": "Teradyne Korea",
-      "title": "Field Application Engineer (반도체, SoC)",
-      "category": "반도체 FAE",
-      "location": "서울 송파구",
-      "employment": "정규직",
-      "experience": "경력 3년+",
-      "salary": "추정 6,500~8,500만원",
-      "deadline": "2026-11-01",
-      "remote": false,
-      "score": 90,
-      "reason": "외국계 반도체 FAE로 전기전자 전공을 직접 활용할 수 있고 서울 근무라 전환 가치가 큼. 다만 요구 경력 3년 이상이라 실제 경력 인정 범위를 확인해야 함.",
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50103263",
-      "collectedAt": "2026-10-06",
-      "salaryType": "estimated",
-      "salaryConfidence": "medium",
-      "salaryBasis": "공고는 회사내규. 잡플래닛의 테라다인코리아 국민연금 기반 전체 평균은 7,171만원. 경력 3년+ FAE라는 점을 반영해 회사 평균 부근부터 상단을 넓혀 추정.",
-      "salarySources": [
-        {
-          "name": "잡플래닛",
-          "url": "https://www.jobplanet.co.kr/companies/5940/salaries/%ED%85%8C%EB%9D%BC%EB%8B%A4%EC%9D%B8%EC%BD%94%EB%A6%AC%EC%95%84",
-          "note": "2026 국민연금 기반 전체 평균 7,171만원"
-        }
-      ]
-    },
-    {
-      "id": "realtek-fae-monitor-20260929",
-      "company": "리얼텍코리아",
-      "title": "2026년 FAE 채용 (Monitor)",
-      "category": "반도체 FAE",
-      "location": "경기 평택시",
-      "employment": "정규직",
-      "experience": "경력 4년+",
-      "salary": "추정 7,000~10,000만원",
-      "deadline": "2026-11-01",
-      "remote": false,
-      "score": 82,
-      "reason": "외국계 반도체 FAE라는 방향은 좋지만 경력 4년 이상 조건 때문에 즉시 지원 적합성은 테라다인 신입·경력 공고보다 낮음.",
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Search?stext=%EB%A6%AC%EC%96%BC%ED%85%8D%EC%BD%94%EB%A6%AC%EC%95%84%20FAE%20Monitor",
-      "collectedAt": "2026-10-06",
-      "salaryType": "estimated",
-      "salaryConfidence": "low",
-      "salaryBasis": "공고 자체 연봉은 미공개. 사람인 2024 전체 평균은 9,638만원(최저 4,550~최고 10,837만원)이지만 해당 통계의 신뢰도가 낮고 직무별 수치가 아니어서 범위를 넓게 잡음.",
-      "salarySources": [
-        {
-          "name": "사람인",
-          "url": "https://www.saramin.co.kr/zf_user/company-info/view-inner-salary/csn/SFJrSlNPSGRUL2piRFhVT1JveTltZz09/company_nm/%EB%A6%AC%EC%96%BC%ED%85%8D%EC%BD%94%EB%A6%AC%EC%95%84",
-          "note": "2024 전체 평균 9,638만원, 신뢰도 낮음"
-        }
-      ]
-    },
-    {
       "id": "ebit-ai-trainer-50050018",
       "company": "이빗",
       "title": "AI Trainer - 한국어 음성 데이터 녹음",
@@ -143,43 +89,6 @@
           "name": "잡코리아 공고",
           "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50050018",
           "note": "시급 25,000원 명시"
-        }
-      ]
-    },
-    {
-      "id": "premier-fae-49827659",
-      "company": "프리미어테크니컬세일즈코리아",
-      "title": "반도체 FAE(Field Application Engineer)",
-      "category": "반도체 FAE",
-      "location": "서울 서초구",
-      "employment": "정규직",
-      "experience": "경력 3년+",
-      "salary": "추정 5,500~8,000만원",
-      "deadline": "2026-10-20",
-      "remote": false,
-      "score": 62,
-      "reason": "서울 FAE라는 점은 맞지만 50명 이하 중소기업이고 보상이 비공개라 현재 연봉에서 유의미한 상승 여부 확인이 먼저 필요함.",
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49827659",
-      "collectedAt": "2026-10-06",
-      "salaryType": "estimated",
-      "salaryConfidence": "low",
-      "salaryBasis": "공고는 회사내규. 사람인 전체 평균 9,073만원과 잡코리아 평균 5,940만원으로 출처 간 차이가 크고, 사람인 공고에는 연 2~3회 인센티브가 언급돼 있어 기본급·성과급 구성을 고려해 보수적으로 넓은 범위로 추정.",
-      "salarySources": [
-        {
-          "name": "사람인",
-          "url": "https://m.saramin.co.kr/salaries/total-salary/view?csn=VzVIL2NmRnNzVWVvZ0NXdEszZUtBQT09",
-          "note": "2024 전체 평균 9,073만원"
-        },
-        {
-          "name": "잡코리아",
-          "url": "https://m.jobkorea.co.kr/company/43274117/salary",
-          "note": "평균연봉 5,940만원"
-        },
-        {
-          "name": "사람인 기업리뷰",
-          "url": "https://www.saramin.co.kr/zf_user/company-review/view?csn=VzVIL2NmRnNzVWVvZ0NXdEszZUtBQT09",
-          "note": "연 2~3회 인센티브 언급"
         }
       ]
     },
