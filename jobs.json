@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-06T02:38:28.972Z",
+  "updatedAt": "2026-10-07T09:00:00+09:00",
   "jobs": [
     {
       "id": "lamresearch-fse-20261007",
@@ -182,6 +182,70 @@
           "note": "연 2~3회 인센티브 언급"
         }
       ]
+    },
+    {
+      "id": "kla-gss-product-install-support-2639816",
+      "company": "KLA",
+      "title": "GSS Product Installation Support Engineer(신입가능)",
+      "category": "반도체 FSE",
+      "location": "경기 평택",
+      "employment": "정규직",
+      "experience": "신입 가능 · 관련 경력 1년 우대",
+      "salary": "추정 6,800~8,500만원",
+      "deadline": "상시",
+      "remote": false,
+      "score": 95,
+      "reason": "전기·전자·기계 계열 학사 신입 지원이 가능하고, 반도체 장비 설치 지원·고객 대응·기초 트러블슈팅을 담당해 전기전자 실무 전환에 직접 연결된다. 영어 커뮤니케이션을 요구하지만 삼성 FAB 1년 경험은 우대사항이라 필수 경력 장벽은 낮다.",
+      "source": "KLA 공식 Careers",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/GSS-Product-Installation-Support-Engineer--_2639816",
+      "collectedAt": "2026-10-07",
+      "salaryType": "estimated",
+      "salaryConfidence": "medium",
+      "salaryBasis": "공고에는 급여 범위가 없다. 인크루트의 KLA-Tencor Korea 2026 신규입사자 평균 8,471만원과 Levels.fyi의 한국 KLA P2 하드웨어 엔지니어 총보상 약 7,575만원을 교차검토해 신입 설치지원 엔지니어 기준으로 보수적인 범위를 추정했다.",
+      "salarySources": [
+        {
+          "name": "인크루트",
+          "url": "https://www.incruit.com/company/10133941/salary",
+          "note": "2026 신규입사자 평균연봉 8,471만원"
+        },
+        {
+          "name": "Levels.fyi",
+          "url": "https://www.levels.fyi/companies/kla/salaries/hardware-engineer/locations/korea-south",
+          "note": "한국 P2 하드웨어 엔지니어 총보상 약 7,575만원"
+        }
+      ]
+    },
+    {
+      "id": "synopsys-applications-engineering-engineer-19019",
+      "company": "Synopsys Korea",
+      "title": "Applications Engineering, Engineer",
+      "category": "반도체 FAE",
+      "location": "경기 성남시",
+      "employment": "정규직",
+      "experience": "신입·경력 약 2년 이하",
+      "salary": "추정 7,000~9,000만원",
+      "deadline": "미공개",
+      "remote": false,
+      "score": 88,
+      "reason": "전기전자 학사와 직접 맞고 신입 또는 약 2년 이하 경력, 강한 신입 지원을 공식적으로 권장하는 고객 기술지원/FAE 성장 포지션이다. 다만 ICV·StarRC, DRC/LVS, RC extraction, Linux와 Tcl/Python 등 EDA 실무를 빠르게 복구해야 해 즉시 적합도는 KLA 신입 장비직보다 낮게 평가했다.",
+      "source": "Synopsys 공식 Careers",
+      "url": "https://careers.synopsys.com/job/seongnam-si/applications-engineering-engineer/44408/101430888656",
+      "collectedAt": "2026-10-07",
+      "salaryType": "estimated",
+      "salaryConfidence": "medium",
+      "salaryBasis": "공식 공고는 보상 범위를 공개하지 않고 채용 과정에서 안내한다고 명시한다. Levels.fyi의 한국 Synopsys 엔트리 레벨(Applications Engineer 포함) 총보상 약 7,810만원과 사람인의 시높시스코리아 2025 전체 평균 1억367만원을 함께 보고, 신입~2년차 포지션임을 반영해 회사 평균보다 낮은 범위로 추정했다.",
+      "salarySources": [
+        {
+          "name": "Levels.fyi",
+          "url": "https://www.levels.fyi/ko-kr/companies/synopsys/salaries/software-engineer/locations/korea-south",
+          "note": "한국 엔트리 레벨 65 총보상 약 7,810만원; Applications Engineer 직책 포함"
+        },
+        {
+          "name": "사람인",
+          "url": "https://www.saramin.co.kr/zf_user/company-info/view-inner-salary/csn/TVBYdjJXZFlmdHYxdTY1NVRJWjFhZz09/company_nm/%EC%8B%9C%EB%86%92%EC%8B%9C%EC%8A%A4%EC%BD%94%EB%A6%AC%EC%95%84?nomo=1",
+          "note": "2025 전체 평균연봉 1억367만원, 신뢰도 매우 높음"
+        }
+      ]
     }
   ]
-}
+}\n
