@@ -55,11 +55,13 @@ a{color:inherit;text-decoration:none}
 .row{border-top:1px solid var(--line);background:var(--paper);position:relative}
 .row.fresh{background:#fbfdfb}
 .row.fresh:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#7aa88f}
-.added{font-size:10.5px;color:#9a9da2;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.row.fresh .added{color:#4d7a65;font-weight:700}
+.datecell{font-size:10.5px;color:#9a9da2;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;line-height:1.45}
+.datecell span{display:block}
+.datecell .collected{color:#a2a5a9}
+.row.fresh .datecell .collected{color:#4d7a65;font-weight:700}
 .fresh-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#6f9f87;margin-right:5px;vertical-align:1px}
 .row-head{
-  display:grid;grid-template-columns:76px minmax(240px,1.5fr) 100px 118px 72px 78px 76px;
+  display:grid;grid-template-columns:76px minmax(240px,1.5fr) 92px 112px 64px 92px 76px;
   gap:14px;align-items:center;min-height:58px;padding:10px 12px
 }
 .row:hover{background:#fdfdfc}
@@ -103,7 +105,7 @@ a{color:inherit;text-decoration:none}
   .top{gap:10px}.brand span,.meta .updated{display:none}.search{max-width:none}
   .summary{gap:14px}.summary .stat:nth-child(3){display:none}
   .row-head{grid-template-columns:42px minmax(0,1fr) 62px 66px;gap:8px}
-  .row-head .deadline{display:none}.row-head .added{display:block;font-size:10px}
+  .row-head .deadline{display:none}.row-head .datecell{display:block;font-size:10px}
   .details{padding-left:12px}.role{font-size:12.5px}
 }
 </style>
@@ -147,9 +149,9 @@ function kstDate(){
   const v=Object.fromEntries(p.map(x=>[x.type,x.value]));
   return v.year+'-'+v.month+'-'+v.day;
 }
-function addedLabel(x){
+function dateLabel(x){
   if(!dated(x))return '—';
-  return '등록 '+x.slice(5).replace('-','.');
+  return x.slice(5).replace('-','.');
 }
 const shortCat=c=>c==='반도체 FAE'?'AE':c==='반도체 FSE'?'FSE':c==='AI Trainer/Evaluator'?'AI':c==='기업 IP'?'IP':c==='FPGA/RTL'?'RTL':c;
 function due(j){
@@ -184,7 +186,7 @@ function rowHTML(j){
       '<div class="secondary category">'+esc(shortCat(j.category))+'</div>'+
       '<div class="secondary location">'+esc(j.location)+'</div>'+
       '<div class="deadline">'+esc(due(j))+'</div>'+
-      '<div class="added">'+(fresh?'<span class="fresh-dot"></span>':'')+esc(addedLabel(j.collectedAt))+'</div>'+
+      '<div class="datecell"><span>게시 '+esc(dateLabel(j.postedAt))+'</span><span class="collected">'+(fresh?'<span class="fresh-dot"></span>':'')+'수집 '+esc(dateLabel(j.collectedAt))+'</span></div>'+
       '<div class="actions">'+
         '<button class="more" data-more="'+esc(j.id)+'">detail</button>'+
         '<button class="icon '+(saved?'saved':'')+'" data-save="'+esc(j.id)+'" title="저장"><svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'"><path d="M6.5 4.5h11v15l-5.5-3.2-5.5 3.2v-15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>'+
@@ -196,7 +198,8 @@ function rowHTML(j){
         '<div class="info-line"><span>경력</span><strong>'+esc(j.experience)+'</strong></div>'+
         '<div class="info-line"><span>보상</span><strong class="salary-text">'+esc(j.salary||'정보 부족')+'</strong></div>'+
         '<div class="info-line"><span>마감</span><strong>'+esc(j.deadline||'미공개')+'</strong></div>'+
-        '<div class="info-line"><span>등록</span><strong>'+esc(j.collectedAt||'미공개')+'</strong></div>'+
+        '<div class="info-line"><span>게시일</span><strong>'+esc(j.postedAt||'미공개')+'</strong></div>'+
+        '<div class="info-line"><span>수집일</span><strong>'+esc(j.collectedAt||'미공개')+'</strong></div>'+
         '<div class="info-line"><span>출처</span><strong>'+esc(j.source||'')+'</strong></div>'+
         '<div class="info-line"><span></span><strong><a href="'+esc(j.url)+'" target="_blank" rel="noopener">open ↗</a></strong></div>'+
       '</div>'+
