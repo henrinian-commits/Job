@@ -261,6 +261,62 @@
           "note": "한국 FSE 전체 중앙 약 5,450만원; KLA 개별 자료 아님"
         }
       ]
+    },
+    {
+      "id": "hanwha-solutions-ip-contract-19957",
+      "company": "한화솔루션",
+      "title": "운영부문 IP팀 사무계약직 (육아휴직 대체)",
+      "category": "기업 IP",
+      "location": "서울 본사",
+      "employment": "계약직 (육아휴직 대체)",
+      "experience": "신입·경력",
+      "salary": "정보 부족",
+      "deadline": "2026-10-25",
+      "postedAt": "2026-10-12",
+      "remote": false,
+      "score": 58,
+      "reason": "신입 지원 가능. 특허·상표 비용, 데이터, 직무발명 보상 및 로열티 업무. 육아휴직 대체 계약직으로 전략 IP 전환과 보상 상승 가치는 제한적.",
+      "source": "한화인 공식 Careers",
+      "url": "https://www.hanwhain.com/portal/apply/recruit/detail?rtSeq=19957",
+      "collectedAt": "2026-10-15",
+      "salaryType": "unknown",
+      "salaryConfidence": "low",
+      "salaryBasis": "공식 공고에 회사 내규 기준 협의만 명시. 직무별 연봉 추정 근거 부족.",
+      "salarySources": [
+        {
+          "name": "한화인 공식 Careers",
+          "url": "https://www.hanwhain.com/portal/apply/recruit/detail?rtSeq=19957",
+          "note": "금액 미공개"
+        }
+      ]
+    },
+    {
+      "id": "rws-trainai-ai-data-korean-d70afa3f",
+      "company": "RWS TrainAI",
+      "title": "AI Data Specialist - Korean",
+      "category": "AI Trainer/Evaluator",
+      "location": "대한민국 원격 (Seoul 표기)",
+      "employment": "프리랜서·파트타임 (주 10시간 이상)",
+      "experience": "한국어 원어민, 영어 B2~C2 필수; AI 데이터 경력 우대",
+      "salary": "시급 USD 10",
+      "deadline": "미공개",
+      "postedAt": null,
+      "remote": true,
+      "score": 68,
+      "reason": "공식 직접 지원 가능. 원격 AI 데이터 수집·평가·라벨링 업무로 부업 적합. 정규직 이직이나 큰 연봉 상승에는 제한적.",
+      "source": "RWS 공식 Lever Careers",
+      "url": "https://jobs.lever.co/rws/d70afa3f-68d0-495b-b0b3-d0a2ec891b67",
+      "collectedAt": "2026-10-15",
+      "salaryType": "listed",
+      "salaryConfidence": "high",
+      "salaryBasis": "공식 공고: 시간당 USD 10, 주 10시간 이상 원격 프리랜서.",
+      "salarySources": [
+        {
+          "name": "RWS 공식 Careers",
+          "url": "https://jobs.lever.co/rws/d70afa3f-68d0-495b-b0b3-d0a2ec891b67",
+          "note": "USD 10/hour"
+        }
+      ]
     }
   ]
 }
