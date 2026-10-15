@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-14T07:28:08.650+09:00",
+  "updatedAt": "2026-10-15T09:18:00+09:00",
   "jobs": [
     {
       "id": "teradyne-fae-memory-50103256",
@@ -38,34 +38,6 @@
         }
       ],
       "postedAt": "2026-10-04"
-    },
-    {
-      "id": "ebit-ai-trainer-50050018",
-      "company": "이빗",
-      "title": "AI Trainer - 한국어 음성 데이터 녹음",
-      "category": "AI Trainer/Evaluator",
-      "location": "재택",
-      "employment": "프리랜서/아르바이트",
-      "experience": "경력무관",
-      "salary": "시급 25,000원",
-      "deadline": "2026-10-23",
-      "remote": true,
-      "score": 72,
-      "reason": "본업 이직보다는 부업과 AI 평가 경험 확보용으로 적합. 재택·경력무관이라 진입장벽은 낮지만 장기 소득상방은 제한적.",
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50050018",
-      "collectedAt": "2026-10-06",
-      "salaryType": "listed",
-      "salaryConfidence": "high",
-      "salaryBasis": "공고에 시급 25,000원으로 명시.",
-      "salarySources": [
-        {
-          "name": "잡코리아 공고",
-          "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50050018",
-          "note": "시급 25,000원 명시"
-        }
-      ],
-      "postedAt": "2026-09-23"
     },
     {
       "id": "kla-gss-product-install-support-2639816",
@@ -188,6 +160,105 @@
           "name": "Glassdoor - 한국 FAE 직무",
           "url": "https://www.glassdoor.com/Salaries/seoul-south-korea-field-application-engineer-salary-SRCH_IL.0%2C17_IM1103_KO18%2C44.htm",
           "note": "서울 Field Application Engineer 직무 전체 세전 총보상 시장값 약 5,520~9,780만원; 리얼텍 및 신입 한정 아님"
+        }
+      ]
+    },
+    {
+      "id": "teradyne-gcs-service-engineer-1408075800",
+      "company": "Teradyne Korea",
+      "title": "Service Engineer (GCS)",
+      "category": "반도체 FSE",
+      "location": "서울",
+      "employment": "정규직",
+      "experience": "전기전자 전문학사/학사 지원 가능 · 장비 운영 및 유지보수 경력 1~5년 우대",
+      "salary": "정보 부족",
+      "deadline": "미공개",
+      "postedAt": "2026-10-01",
+      "remote": false,
+      "score": 91,
+      "reason": "전기전자 전공과 회로도 이해를 요구하며 직접 반도체 장비 경력 1~5년은 우대사항이다. 설치·교정·예방정비·고객 기술지원 업무로 엔지니어 경력 전환 가치가 높다. 공개된 직무별 초임 보상은 확인되지 않았다.",
+      "source": "Teradyne 공식 Careers",
+      "url": "https://jobs.teradyne.com/Teradyne/job/Seoul-Service-Engineer/1408075800/",
+      "collectedAt": "2026-10-15",
+      "salaryType": "unknown",
+      "salaryConfidence": "low",
+      "salaryBasis": "공식 공고 급여 미공개. 테라다인코리아 국민연금 평균 및 한국 FAE 총보상은 직무와 경력 구성이 달라 GCS 신입 급여를 신뢰성 있게 추정하기 어렵다.",
+      "salarySources": [
+        {
+          "name": "Teradyne 공식 Service Engineer 공고",
+          "url": "https://jobs.teradyne.com/Teradyne/job/Seoul-Service-Engineer/1408075800/",
+          "note": "급여 수치 미공개"
+        },
+        {
+          "name": "잡플래닛 테라다인코리아",
+          "url": "https://www.jobplanet.co.kr/companies/5940/salaries/%ED%85%8C%EB%9D%BC%EB%8B%A4%EC%9D%B8%EC%BD%94%EB%A6%AC%EC%95%84",
+          "note": "회사 전체 평균이며 GCS 신입 급여 아님"
+        }
+      ]
+    },
+    {
+      "id": "meridial-stem-korean-4606970101",
+      "company": "Meridial",
+      "title": "STEM Specialist (Fluent in Korean) - Freelance AI Trainer Project",
+      "category": "AI Trainer/Evaluator",
+      "location": "대한민국 원격",
+      "employment": "프리랜서 계약직",
+      "experience": "STEM 학사/석사 우대 · Seniority 표기는 Mid-Senior, 최소 필수 연차 미기재",
+      "salary": "시급 USD 8~65 (공고 명시, 개인별 조건 차등)",
+      "deadline": "미공개",
+      "postedAt": null,
+      "remote": true,
+      "score": 82,
+      "reason": "한국어 능력과 전기전자 학사 배경을 활용해 수학·공학·전자 분야 모델 답변의 정확성과 논리성을 평가하는 재택 프로젝트다. 실무 코딩·연구 포트폴리오가 있으면 유리하다. 계약 프로젝트이며 시급 상단 및 실제 배정량은 보장되지 않는다.",
+      "source": "Meridial 공식 Greenhouse 채용",
+      "url": "https://job-boards.greenhouse.io/agency/jobs/4606970101",
+      "collectedAt": "2026-10-15",
+      "salaryType": "listed",
+      "salaryConfidence": "high",
+      "salaryBasis": "공식 모집문에서 시급 US$8~65 명시. 지리적 위치, 경력과 전문성 평가에 따라 확정; 실제 업무량과 지속 고용은 미보장.",
+      "salarySources": [
+        {
+          "name": "Meridial 공식 Greenhouse",
+          "url": "https://job-boards.greenhouse.io/agency/jobs/4606970101",
+          "note": "시급 US$8~65 명시"
+        }
+      ]
+    },
+    {
+      "id": "kla-sbu-eci-customer-support-engineer-2639085",
+      "company": "KLA",
+      "title": "SBU ECI Customer Support Engineer",
+      "category": "반도체 FSE",
+      "location": "경기 화성 (현장 지원)",
+      "employment": "정규직",
+      "experience": "전기전자 등 관련 학사 · 관련 경력 0년부터 지원 가능(공식 Minimum Qualifications)",
+      "salary": "추정 6,000~8,000만원 (연간 보상)",
+      "deadline": "미공개",
+      "postedAt": null,
+      "remote": false,
+      "score": 96,
+      "reason": "공식 최소요건에서 학사 관련 경력 0년을 명시한다. 전기전자 전공을 활용해 반도체 장비 설치·예방정비·장애해결·고객 대응 경력을 쌓을 수 있고 경기 화성 근무다. 현장 출장 가능 여부는 지원 전 확인이 필요하다.",
+      "source": "KLA 공식 Careers",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/SBU-ECI-Customer-Support-Engineer_2639085",
+      "collectedAt": "2026-10-15",
+      "salaryType": "estimated",
+      "salaryConfidence": "medium",
+      "salaryBasis": "KLA의 신입 지원 가능 현장 장비직. KLA-Tencor Korea 2026 신규입사자 평균 8,344만원(진짜 신입 초봉 아님), Levels.fyi Korea P2 하드웨어 엔지니어 총보상 7,629만원, Glassdoor 한국 FSE 전체 중앙 5,450만원의 서로 다른 표본을 근거로 6,000~8,000만원 보수 추정. 해당 직무의 실제 오퍼 수치는 아님.",
+      "salarySources": [
+        {
+          "name": "인크루트 KLA-Tencor Korea",
+          "url": "https://www.incruit.com/company/10133941/salary",
+          "note": "2026 신규입사자 평균 8,344만원; 신입 초봉과 구분"
+        },
+        {
+          "name": "Levels.fyi KLA Korea Hardware Engineer",
+          "url": "https://www.levels.fyi/companies/kla/salaries/hardware-engineer/locations/korea-south",
+          "note": "P2 총보상 7,629만원; FSE와 직무 다름"
+        },
+        {
+          "name": "Glassdoor 한국 FSE",
+          "url": "https://www.glassdoor.com/Salaries/south-korea-field-service-engineer-fse-salary-SRCH_IL.0%2C11_IN135_KO12%2C38.htm",
+          "note": "한국 FSE 전체 중앙 약 5,450만원; KLA 개별 자료 아님"
         }
       ]
     }
