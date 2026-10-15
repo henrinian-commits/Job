@@ -1,0 +1,64 @@
+name: Job Radar Daily
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+      timezone: Asia/Seoul
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/job-radar.yml'
+      - 'scripts/job_radar.py'
+      - 'scripts/post_run.py'
+      - 'scripts/test_job_radar.py'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: job-radar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate job-filtering rules
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Search verified live vacancy boards
+        run: python3 scripts/job_radar.py --write
+        env:
+          JOB_RADAR_REPORT: ${{ runner.temp }}/job-radar-report.json
+
+      - name: Validate published dataset
+        run: python3 scripts/post_run.py --validate
+
+      - name: Commit only changed vacancy data
+        id: commit
+        run: |
+          git add -- jobs.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'No material changes to vacancies.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Job Radar verified vacancies'
+          git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Summarize run and notify high scoring openings
+        if: success()
+        run: python3 scripts/post_run.py --summary --notify
+        env:
+          JOB_RADAR_REPORT: ${{ runner.temp }}/job-radar-report.json
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
