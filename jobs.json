@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-23T11:51:07+09:00",
+  "updatedAt": "2026-10-26T11:37:41+09:00",
   "jobs": [
     {
       "id": "teradyne-fae-memory-50103256",
@@ -221,34 +221,6 @@
           "name": "Glassdoor 한국 FSE",
           "url": "https://www.glassdoor.com/Salaries/south-korea-field-service-engineer-fse-salary-SRCH_IL.0%2C11_IN135_KO12%2C38.htm",
           "note": "한국 FSE 전체 중앙 약 5,450만원; KLA 개별 자료 아님"
-        }
-      ]
-    },
-    {
-      "id": "hanwha-solutions-ip-contract-19957",
-      "company": "한화솔루션",
-      "title": "운영부문 IP팀 사무계약직 (육아휴직 대체)",
-      "category": "기업 IP",
-      "location": "서울 본사",
-      "employment": "계약직 (육아휴직 대체)",
-      "experience": "신입·경력",
-      "salary": "정보 부족",
-      "deadline": "2026-10-25",
-      "postedAt": "2026-10-12",
-      "remote": false,
-      "score": 58,
-      "reason": "신입 지원 가능. 특허·상표 비용, 데이터, 직무발명 보상 및 로열티 업무. 육아휴직 대체 계약직으로 전략 IP 전환과 보상 상승 가치는 제한적.",
-      "source": "한화인 공식 Careers",
-      "url": "https://www.hanwhain.com/portal/apply/recruit/detail?rtSeq=19957",
-      "collectedAt": "2026-10-15",
-      "salaryType": "unknown",
-      "salaryConfidence": "low",
-      "salaryBasis": "공식 공고에 회사 내규 기준 협의만 명시. 직무별 연봉 추정 근거 부족.",
-      "salarySources": [
-        {
-          "name": "한화인 공식 Careers",
-          "url": "https://www.hanwhain.com/portal/apply/recruit/detail?rtSeq=19957",
-          "note": "금액 미공개"
         }
       ]
     },
