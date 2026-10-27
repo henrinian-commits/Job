@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-26T11:37:41+09:00",
+  "updatedAt": "2026-10-27T12:12:40+09:00",
   "jobs": [
     {
       "id": "teradyne-fae-memory-50103256",
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "id": "kla-product-installation-engineer-eci-2642449",
+      "id": "kla-product-installation-engineer-eci-2642456",
       "company": "KLA",
       "title": "Product Installation Engineer - ECI",
       "category": "반도체 FSE",
@@ -409,8 +409,8 @@
       "score": 92,
       "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
       "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/Product-Installation-Engineer---ECI_2642449",
-      "collectedAt": "2026-10-23",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/Product-Installation-Engineer---ECI_2642456",
+      "collectedAt": "2026-10-27",
       "salaryType": "estimated",
       "salaryConfidence": "medium",
       "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "id": "kla-gss-spts-product-installation-engineer-2641409",
+      "id": "kla-gss-spts-product-installation-engineer-2641411",
       "company": "KLA",
       "title": "GSS SPTS Product Installation Engineer (학사신입가능)",
       "category": "반도체 FSE",
@@ -447,8 +447,8 @@
       "score": 90,
       "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
       "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/GSS-SPTS-Product-Installation-Engineer---_2641409",
-      "collectedAt": "2026-10-23",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/GSS-SPTS-Product-Installation-Engineer---_2641411",
+      "collectedAt": "2026-10-27",
       "salaryType": "estimated",
       "salaryConfidence": "medium",
       "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
