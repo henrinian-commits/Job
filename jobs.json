@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-30T12:51:59+09:00",
+  "updatedAt": "2026-10-31T12:36:16+09:00",
   "jobs": [
     {
       "id": "teradyne-fae-memory-50103256",
@@ -187,44 +187,6 @@
       ]
     },
     {
-      "id": "kla-sbu-eci-customer-support-engineer-2639085",
-      "company": "KLA",
-      "title": "SBU ECI Customer Support Engineer",
-      "category": "반도체 FSE",
-      "location": "경기 화성 (현장 지원)",
-      "employment": "정규직",
-      "experience": "전기전자 등 관련 학사 · 관련 경력 0년부터 지원 가능(공식 Minimum Qualifications)",
-      "salary": "추정 6,000~8,000만원 (연간 보상)",
-      "deadline": "미공개",
-      "postedAt": "2026-09-03",
-      "remote": false,
-      "score": 96,
-      "reason": "공식 최소요건에서 학사 관련 경력 0년을 명시한다. 전기전자 전공을 활용해 반도체 장비 설치·예방정비·장애해결·고객 대응 경력을 쌓을 수 있고 경기 화성 근무다. 현장 출장 가능 여부는 지원 전 확인이 필요하다.",
-      "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/SBU-ECI-Customer-Support-Engineer_2639085",
-      "collectedAt": "2026-10-15",
-      "salaryType": "estimated",
-      "salaryConfidence": "medium",
-      "salaryBasis": "KLA의 신입 지원 가능 현장 장비직. KLA-Tencor Korea 2026 신규입사자 평균 8,344만원(진짜 신입 초봉 아님), Levels.fyi Korea P2 하드웨어 엔지니어 총보상 7,629만원, Glassdoor 한국 FSE 전체 중앙 5,450만원의 서로 다른 표본을 근거로 6,000~8,000만원 보수 추정. 해당 직무의 실제 오퍼 수치는 아님.",
-      "salarySources": [
-        {
-          "name": "인크루트 KLA-Tencor Korea",
-          "url": "https://www.incruit.com/company/10133941/salary",
-          "note": "2026 신규입사자 평균 8,344만원; 신입 초봉과 구분"
-        },
-        {
-          "name": "Levels.fyi KLA Korea Hardware Engineer",
-          "url": "https://www.levels.fyi/companies/kla/salaries/hardware-engineer/locations/korea-south",
-          "note": "P2 총보상 7,629만원; FSE와 직무 다름"
-        },
-        {
-          "name": "Glassdoor 한국 FSE",
-          "url": "https://www.glassdoor.com/Salaries/south-korea-field-service-engineer-fse-salary-SRCH_IL.0%2C11_IN135_KO12%2C38.htm",
-          "note": "한국 FSE 전체 중앙 약 5,450만원; KLA 개별 자료 아님"
-        }
-      ]
-    },
-    {
       "id": "rws-trainai-ai-data-korean-d70afa3f",
       "company": "RWS TrainAI",
       "title": "AI Data Specialist - Korean",
@@ -249,44 +211,6 @@
           "name": "RWS 공식 Careers",
           "url": "https://jobs.lever.co/rws/d70afa3f-68d0-495b-b0b3-d0a2ec891b67",
           "note": "USD 10/hour"
-        }
-      ]
-    },
-    {
-      "id": "kla-sbu-eci-customer-support-engineer-2639084",
-      "company": "KLA",
-      "title": "SBU ECI Customer Support Engineer",
-      "category": "반도체 FSE",
-      "location": "Hwaseong-si, Korea",
-      "employment": "정규직",
-      "experience": "관련 학사 · 신입/0년 경력 지원 가능(공식 최소 자격)",
-      "salary": "추정 6,000~8,000만원 (연간 보상)",
-      "deadline": "미공개",
-      "postedAt": "2026-09-03",
-      "remote": false,
-      "score": 96,
-      "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
-      "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/SBU-ECI-Customer-Support-Engineer_2639084",
-      "collectedAt": "2026-10-15",
-      "salaryType": "estimated",
-      "salaryConfidence": "medium",
-      "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
-      "salarySources": [
-        {
-          "name": "인크루트 KLA-Tencor Korea",
-          "url": "https://www.incruit.com/company/10133941/salary",
-          "note": "신규입사자 전체 평균 8,344만원(신입 초봉 아님)"
-        },
-        {
-          "name": "Levels.fyi KLA Korea",
-          "url": "https://www.levels.fyi/companies/kla/salaries/hardware-engineer/locations/korea-south",
-          "note": "하드웨어 P2, 서비스 직무와 다름"
-        },
-        {
-          "name": "Glassdoor 한국 FSE",
-          "url": "https://www.glassdoor.com/Salaries/south-korea-field-service-engineer-fse-salary-SRCH_IL.0%2C11_IN135_KO12%2C38.htm",
-          "note": "회사와 경력 혼합"
         }
       ]
     },
@@ -433,22 +357,22 @@
       ]
     },
     {
-      "id": "kla-gss-spts-product-installation-engineer-2641411",
+      "id": "kla-skbu-sfs-customer-support-engineer-2642780",
       "company": "KLA",
-      "title": "GSS SPTS Product Installation Engineer (학사신입가능)",
+      "title": "SKBU SFS Customer Support Engineer",
       "category": "반도체 FSE",
-      "location": "Hwaseong-si, Korea",
+      "location": "Gumi, Korea",
       "employment": "정규직",
-      "experience": "신입 지원 명시",
+      "experience": "관련 학사 · 신입/0년 경력 지원 가능(공식 최소 자격)",
       "salary": "추정 6,000~8,000만원 (연간 보상)",
       "deadline": "미공개",
-      "postedAt": "2026-10-22",
+      "postedAt": "2026-10-28",
       "remote": false,
-      "score": 90,
+      "score": 84,
       "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
       "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/GSS-SPTS-Product-Installation-Engineer---_2641411",
-      "collectedAt": "2026-10-27",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Gumi-Korea/SKBU-SFS-Customer-Support-Engineer_2642780",
+      "collectedAt": "2026-10-28",
       "salaryType": "estimated",
       "salaryConfidence": "medium",
       "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
@@ -471,22 +395,60 @@
       ]
     },
     {
-      "id": "kla-skbu-sfs-customer-support-engineer-2642780",
+      "id": "kla-klas-rapid-customer-support-engineer-2642984",
       "company": "KLA",
-      "title": "SKBU SFS Customer Support Engineer",
+      "title": "KLAS RAPID Customer Support Engineer",
       "category": "반도체 FSE",
-      "location": "Gumi, Korea",
+      "location": "Hwaseong-si, Korea",
       "employment": "정규직",
       "experience": "관련 학사 · 신입/0년 경력 지원 가능(공식 최소 자격)",
       "salary": "추정 6,000~8,000만원 (연간 보상)",
       "deadline": "미공개",
       "postedAt": "2026-10-28",
       "remote": false,
-      "score": 84,
+      "score": 96,
       "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
       "source": "KLA 공식 Careers",
-      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Gumi-Korea/SKBU-SFS-Customer-Support-Engineer_2642780",
-      "collectedAt": "2026-10-28",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/KLAS-RAPID-Customer-Support-Engineer_2642984",
+      "collectedAt": "2026-10-31",
+      "salaryType": "estimated",
+      "salaryConfidence": "medium",
+      "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
+      "salarySources": [
+        {
+          "name": "인크루트 KLA-Tencor Korea",
+          "url": "https://www.incruit.com/company/10133941/salary",
+          "note": "신규입사자 전체 평균 8,344만원(신입 초봉 아님)"
+        },
+        {
+          "name": "Levels.fyi KLA Korea",
+          "url": "https://www.levels.fyi/companies/kla/salaries/hardware-engineer/locations/korea-south",
+          "note": "하드웨어 P2, 서비스 직무와 다름"
+        },
+        {
+          "name": "Glassdoor 한국 FSE",
+          "url": "https://www.glassdoor.com/Salaries/south-korea-field-service-engineer-fse-salary-SRCH_IL.0%2C11_IN135_KO12%2C38.htm",
+          "note": "회사와 경력 혼합"
+        }
+      ]
+    },
+    {
+      "id": "kla-gss-spts-product-installation-engineer-2641412",
+      "company": "KLA",
+      "title": "GSS SPTS Product Installation Engineer (학사신입가능)",
+      "category": "반도체 FSE",
+      "location": "Hwaseong-si, Korea",
+      "employment": "정규직",
+      "experience": "신입 지원 명시",
+      "salary": "추정 6,000~8,000만원 (연간 보상)",
+      "deadline": "미공개",
+      "postedAt": "2026-10-22",
+      "remote": false,
+      "score": 90,
+      "reason": "공식 Workday 채용 목록과 상세 자격을 모두 확인. 전기전자 전공으로 신입 지원 근거가 있고 관련 기술지원·엔지니어 경력을 쌓을 수 있음. 급여는 개별 오퍼가 아닌 참고값.",
+      "source": "KLA 공식 Careers",
+      "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Hwaseong-si-Korea/GSS-SPTS-Product-Installation-Engineer---_2641412",
+      "collectedAt": "2026-10-31",
       "salaryType": "estimated",
       "salaryConfidence": "medium",
       "salaryBasis": "KLA-Tencor Korea 신규입사자 평균 8,344만원(신입 초봉 아님), Levels.fyi 국내 P2 HW 엔지니어 7,629만원, Glassdoor 한국 FSE 전체 중앙 약 5,450만원을 참고한 넓은 추정. 해당 오퍼 확인 아님.",
