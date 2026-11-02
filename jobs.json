@@ -1,44 +1,6 @@
 {
-  "updatedAt": "2026-11-01T12:41:42+09:00",
+  "updatedAt": "2026-11-02T12:47:44+09:00",
   "jobs": [
-    {
-      "id": "teradyne-fae-memory-50103256",
-      "company": "Teradyne Korea",
-      "title": "Field Application Engineer (반도체 메모리)",
-      "category": "반도체 FAE",
-      "location": "서울 송파구",
-      "employment": "정규직",
-      "experience": "신입·경력 1년+",
-      "salary": "추정 5,200~7,800만원 (연간 보상)",
-      "deadline": "2026-11-01",
-      "remote": false,
-      "score": 94,
-      "reason": "신입·경력 1년 이상이라 현재 경력 전환 후보 중 지원 현실성이 상대적으로 높고, 외국계 반도체 FAE 경력으로 이어질 수 있음.",
-      "source": "Teradyne 공식 Careers",
-      "url": "https://jobs.teradyne.com/Teradyne/job/Seoul-Field-Application-Engineer/1390102500/",
-      "collectedAt": "2026-10-06",
-      "salaryType": "estimated",
-      "salaryConfidence": "low",
-      "salaryBasis": "2026-10-14 재조사. 잡플래닛 테라다인코리아 국민연금 기반 전체 평균 7,171만원(직무 구분 없음); Glassdoor 한국 Teradyne Field Applications Engineer 총보상 약 6,400~9,300만원/중앙 약 7,900만원인데 단수 표기 Field Application Engineer 자료는 약 5,100~5,600만원으로 직무 라벨별 편차가 큼. 신입 Memory FAE는 전체 FAE 및 기존 경력자보다 낮을 수 있어 5,200~7,800만원으로 넓게 추정. 회사별·직무별 표본 일치 여부를 확인할 수 없어 신뢰도 낮음.",
-      "salarySources": [
-        {
-          "name": "잡플래닛 - 테라다인코리아",
-          "url": "https://www.jobplanet.co.kr/companies/5940/salaries/%ED%85%8C%EB%9D%BC%EB%8B%A4%EC%9D%B8%EC%BD%94%EB%A6%AC%EC%95%84",
-          "note": "2026년 국민연금 기반 회사 평균 7,171만원, 신입 FAE 직무별 값 아님"
-        },
-        {
-          "name": "Glassdoor - Korea Field Applications Engineer",
-          "url": "https://www.glassdoor.com/Salaries/south-korea-field-applications-engineer-salary-SRCH_IL.0%2C11_IN135_KO12%2C39.htm",
-          "note": "Teradyne 한국 Field Applications Engineer 연간 총보상 약 6,400~9,300만원, 중간값 약 7,900만원(경력 혼합)"
-        },
-        {
-          "name": "Glassdoor - Seoul Field Application Engineer",
-          "url": "https://www.glassdoor.com/Salaries/seoul-south-korea-field-application-engineer-salary-SRCH_IL.0%2C17_IM1103_KO18%2C44.htm",
-          "note": "유사한 단수 직무명 Teradyne 표본은 연간 약 5,100~5,600만원으로 더 낮음. 표본·분류 차이 때문에 불확실성 큼"
-        }
-      ],
-      "postedAt": "2026-10-04"
-    },
     {
       "id": "synopsys-applications-engineering-engineer-19019",
       "company": "Synopsys Korea",
@@ -431,6 +393,28 @@
           "note": "회사와 경력 혼합"
         }
       ]
+    },
+    {
+      "id": "teradyne-korea-field-application-engineer-1390102500",
+      "company": "Teradyne Korea",
+      "title": "Field Application Engineer (반도체 메모리)",
+      "category": "반도체 FAE",
+      "location": "서울",
+      "employment": "정규직",
+      "experience": "전기전자 관련 전문학사/학사 · 장비 실무경력 우대/신입 지원 가능",
+      "salary": "정보 부족",
+      "deadline": "미공개",
+      "postedAt": "2026-10-04",
+      "remote": false,
+      "score": 94,
+      "reason": "Teradyne 공식 페이지 Apply now 확인. 전기전자 전공과 장비/메모리 테스트 기술지원 분야에 직접 연결. 신입/경력 조건은 공고 확인 권장.",
+      "source": "Teradyne 공식 Careers",
+      "url": "https://jobs.teradyne.com/Teradyne/job/Seoul-Field-Application-Engineer/1390102500/",
+      "collectedAt": "2026-11-02",
+      "salaryType": "unknown",
+      "salaryConfidence": "low",
+      "salaryBasis": "공고에 급여가 공개되지 않았고 해당 신입 직무에 대한 교차 검증된 급여 표본이 부족함.",
+      "salarySources": []
     }
   ]
 }
