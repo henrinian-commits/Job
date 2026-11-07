@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-06T13:35:15+09:00",
+  "updatedAt": "2026-11-07T13:00:21+09:00",
   "jobs": [
     {
       "id": "synopsys-applications-engineering-engineer-19019",
@@ -43,49 +43,6 @@
         }
       ],
       "postedAt": "2026-10-01"
-    },
-    {
-      "id": "realtek-fae-multimedia-50123184",
-      "company": "리얼텍코리아",
-      "title": "2026년 리얼텍코리아 FAE 채용 (Multimedia)",
-      "category": "반도체 FAE",
-      "location": "경기 평택시",
-      "employment": "정규직(수습 3개월)",
-      "experience": "신입·경력(대졸 이상)",
-      "salary": "추정 5,000~7,000만원 (연간 보상)",
-      "deadline": "2026-11-06",
-      "postedAt": "2026-10-07",
-      "remote": false,
-      "score": 80,
-      "reason": "신입 지원을 허용하는 Multimedia FAE로, 전기전자 전공과 외국계 반도체 기술지원 커리어 전환에 가치가 있음. 임베디드 시스템·Linux kernel 역량이 요구되므로 사전 학습이 필요하며 보상 상승폭은 미확인.",
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50123184",
-      "collectedAt": "2026-10-13",
-      "salaryType": "estimated",
-      "salaryConfidence": "low",
-      "salaryBasis": "2026-10-14 재조사. 리얼텍코리아 사람인 2025년 회사 전체 평균 1억60만원(연봉 정보 신뢰도 낮음, 최저 추정 5,266만원), 잡플래닛 국민연금 전체 평균 7,622만원. 공식/잡코리아 공고는 회사 내규(면접 후 결정)이고 50인 이하 소규모 지사라 평균이 신입 Multimedia FAE 오퍼를 과대평가할 수 있음. 두 회사 통계와 국내 FAE 직무 보상 시장을 참고해 5,000~7,000만원의 세전 연간 보상으로 넓게 추정하되 신뢰도 낮음. 기본급과 인센티브 비중 확인 불가.",
-      "salarySources": [
-        {
-          "name": "사람인 - 리얼텍코리아",
-          "url": "https://www.saramin.co.kr/zf_user/salaries/total-salary/view?csn=SFJrSlNPSGRUL2piRFhVT1JveTltZz09",
-          "note": "2025년 전체 평균 1억60만원, 추정 최저 5,266만원, 자료 신뢰도 낮음"
-        },
-        {
-          "name": "잡플래닛 - 리얼텍코리아",
-          "url": "https://www.jobplanet.co.kr/companies/400657/salaries/%EB%A6%AC%EC%96%BC%ED%85%8D%EC%BD%94%EB%A6%AC%EC%95%84",
-          "note": "2026년 국민연금 기반 전체 평균 7,622만원. 신입 직무 특정 불가"
-        },
-        {
-          "name": "잡코리아 - Multimedia FAE 채용",
-          "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50123184",
-          "note": "공고 급여 회사 내규(면접 후 결정); 신입·경력 병행, 성과급 및 인센티브 안내"
-        },
-        {
-          "name": "Glassdoor - 한국 FAE 직무",
-          "url": "https://www.glassdoor.com/Salaries/seoul-south-korea-field-application-engineer-salary-SRCH_IL.0%2C17_IM1103_KO18%2C44.htm",
-          "note": "서울 Field Application Engineer 직무 전체 세전 총보상 시장값 약 5,520~9,780만원; 리얼텍 및 신입 한정 아님"
-        }
-      ]
     },
     {
       "id": "teradyne-gcs-service-engineer-1408075800",
